@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  GoogleAuthProvider,
   signInWithPopup,
   updateProfile,
 } from "firebase/auth";
@@ -208,8 +207,7 @@ export default function LoginPage() {
                 d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.1l-3.6 2.8C3.5 21.4 7.4 24 12 24z"
               />
             </svg>
-            Lanjutkan dengan Google
-          </button>
+            
 
           <div className="relative my-5 flex items-center justify-center">
             <div className="border-t border-slate-200 w-full" />
