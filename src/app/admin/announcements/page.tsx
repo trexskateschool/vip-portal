@@ -137,7 +137,7 @@ export default function AdminAnnouncementsPage() {
               Pengumuman &amp; Agenda Kompetisi
             </h1>
             <p className="text-sm text-slate-300 mt-1">
-              Publikasikan informasi latihan Sabtu atau jadwal kejuaraan yang
+              Publikasikan informasi latihan Minggu atau jadwal kejuaraan yang
               langsung tampil di portal wali murid.
             </p>
           </div>
