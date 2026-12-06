@@ -28,7 +28,7 @@ export default function BrandLogo({ size = "md" }: BrandLogoProps) {
   return (
     <img
       src="/logo.png"
-      alt="Logo TREX Skate School"
+      alt="Logo VIP Inline Players"
       onError={() => setImgError(true)}
       className={`${sizeClasses} object-cover bg-white shrink-0 shadow-xs`}
     />
