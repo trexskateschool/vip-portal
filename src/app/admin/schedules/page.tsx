@@ -33,7 +33,7 @@ export default function AdminSchedulesPage() {
   const [title, setTitle] = useState("Latihan Rutin Sabtu");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [time, setTime] = useState("16:00 - 18:00 WIB");
-  const [location, setLocation] = useState("Lapangan Utama TREX");
+  const [location, setLocation] = useState("Lapangan Utama");
   const [notes, setNotes] = useState("Fokus pemanasan dan evaluasi 8 materi skill dasar.");
   const [saving, setSaving] = useState(false);
 
@@ -214,7 +214,7 @@ export default function AdminSchedulesPage() {
               <div className="p-6 rounded-2xl bg-white border border-slate-200 text-sm text-slate-600 space-y-2">
                 <p className="font-bold text-slate-900">Belum ada jadwal kustom yang dibuat.</p>
                 <p className="text-xs text-slate-500">
-                  Secara default, akademi rutin berlatih setiap hari <strong>Sabtu pukul 16.00 – 18.00 WIB</strong>. Anda dapat menambahkan jadwal khusus di atas.
+                  Secara default, akademi rutin berlatih setiap hari <strong>Sabtu pukul 15.30 – 17.00 WIB</strong>. Anda dapat menambahkan jadwal khusus di atas.
                 </p>
               </div>
             ) : (
