@@ -25,7 +25,7 @@ function generateClaimCode(): string {
 function generateStudentCode(): string {
   const year = new Date().getFullYear();
   const rand = Math.floor(1000 + Math.random() * 8999);
-  return `TRX-${year}-${rand}`;
+  return `VIP-${year}-${rand}`;
 }
 
 export default function PublicRegistrationPage() {
