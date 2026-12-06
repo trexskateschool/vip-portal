@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "TREX Skate School | Klub & Akademi Sepatu Roda Anak",
+  title: "VIP Inline Players | Klub & Akademi Sepatu Roda Anak",
   description:
     "Platform manajemen latihan, pemantauan perkembangan mingguan, dan rapor digital murid TREX Skate School.",
 };
