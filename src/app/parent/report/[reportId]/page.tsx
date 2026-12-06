@@ -262,7 +262,7 @@ export default function MonthlyReportDetailPage() {
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-sm text-slate-800">
                   <p className="leading-relaxed">
                     {report.coachNotes ||
-                      "Murid menunjukkan semangat berlatih yang baik selama sesi rutin Sabtu."}
+                      "Murid menunjukkan semangat berlatih yang baik selama sesi rutin Minggu."}
                   </p>
                   {report.nextRecommendation && (
                     <p className="pt-2 border-t border-slate-200 text-xs sm:text-sm">
@@ -279,7 +279,7 @@ export default function MonthlyReportDetailPage() {
               <div className="pt-4 border-t border-slate-200 flex items-end justify-between text-xs text-slate-500">
                 <div>
                   <p>Dokumen Evaluasi Digital • Portal VIP INLINE PLAYERS</p>
-                  <p>Jadwal Latihan Rutin: Sabtu, 16.00 – 18.00 WIB</p>
+                  <p>Jadwal Latihan Rutin: Minggu, 15.30 – 17.00 WIB</p>
                 </div>
                 <div className="text-right">
                   <p className="font-bold text-slate-800">
