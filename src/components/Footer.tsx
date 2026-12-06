@@ -10,7 +10,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <BrandLogo size="md" />
               <span className="font-black text-lg text-white tracking-tight">
-                TREX SKATE SCHOOL
+                VIP Inline Players
               </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
@@ -24,10 +24,10 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>
-                <span className="font-bold text-lime-400">Hari:</span> Setiap Sabtu
+                <span className="font-bold text-lime-400">Hari:</span> Setiap Minggu
               </li>
               <li>
-                <span className="font-bold text-lime-400">Waktu:</span> 16.00 – 18.00 WIB
+                <span className="font-bold text-lime-400">Waktu:</span> 15.30 – 17.00 WIB
               </li>
               <li>
                 <span className="font-bold text-lime-400">Peserta:</span> Anak Usia Pemula hingga Mahir
@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-400">
-          <p>© 2026 TREX Skate School. All rights reserved.</p>
+          <p>© 2026 VIP Inline Players. All rights reserved.</p>
           <p>Digital Management &amp; Student Progress System</p>
         </div>
       </div>
