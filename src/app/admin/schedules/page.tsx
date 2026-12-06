@@ -30,7 +30,7 @@ export default function AdminSchedulesPage() {
   const [loading, setLoading] = useState(true);
 
   // Form state
-  const [title, setTitle] = useState("Latihan Rutin Sabtu");
+  const [title, setTitle] = useState("Latihan Rutin Minggu");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [time, setTime] = useState("16:00 - 18:00 WIB");
   const [location, setLocation] = useState("Lapangan Utama");
@@ -78,7 +78,7 @@ export default function AdminSchedulesPage() {
         createdAt: serverTimestamp(),
       });
 
-      setTitle("Latihan Rutin Sabtu");
+      setTitle("Latihan Rutin Minggu");
       setNotes("");
       await loadSchedules();
     } catch (error) {
@@ -111,7 +111,7 @@ export default function AdminSchedulesPage() {
               ← Kembali ke Dashboard Admin
             </Link>
             <h1 className="text-2xl sm:text-3xl font-black mt-3">
-              Jadwal Latihan Sabtu &amp; Kurikulum 8 Skill
+              Jadwal Latihan Minggu &amp; Kurikulum 8 Skill
             </h1>
             <p className="text-sm text-slate-300 mt-1">
               Atur agenda sesi latihan mingguan dan tinjau standar materi kurikulum akademi.
@@ -214,7 +214,7 @@ export default function AdminSchedulesPage() {
               <div className="p-6 rounded-2xl bg-white border border-slate-200 text-sm text-slate-600 space-y-2">
                 <p className="font-bold text-slate-900">Belum ada jadwal kustom yang dibuat.</p>
                 <p className="text-xs text-slate-500">
-                  Secara default, akademi rutin berlatih setiap hari <strong>Sabtu pukul 15.30 – 17.00 WIB</strong>. Anda dapat menambahkan jadwal khusus di atas.
+                  Secara default, akademi rutin berlatih setiap hari <strong>Minggu pukul 15.30 – 17.00 WIB</strong>. Anda dapat menambahkan jadwal khusus di atas.
                 </p>
               </div>
             ) : (
@@ -254,7 +254,7 @@ export default function AdminSchedulesPage() {
                 Standar 8 Materi Skill Sepatu Roda
               </h2>
               <p className="text-xs text-slate-600 mt-0.5">
-                Materi penilaian yang digunakan coach saat evaluasi lapangan setiap hari Sabtu.
+                Materi penilaian yang digunakan coach saat evaluasi lapangan setiap hari Minggu.
               </p>
             </div>
 
