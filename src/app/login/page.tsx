@@ -140,7 +140,7 @@ export default function LoginPage() {
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
             {mode === "login"
               ? "Akses rapor perkembangan anak, absensi, dan administrasi klub."
-              : "Buat akun orang tua untuk menautkan profil murid TREX."}
+              : "Buat akun orang tua untuk menautkan profil murid VIP Inline."}
           </p>
         </div>
 
