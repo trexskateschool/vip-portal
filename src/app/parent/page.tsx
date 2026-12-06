@@ -323,7 +323,7 @@ export default function ParentPortalPage() {
               Halo, {userProfile?.name || "Wali Murid"}
             </h1>
             <p className="text-sm text-slate-300 mt-1">
-              Pantau perkembangan latihan sepatu roda, kehadiran Sabtu, dan
+              Pantau perkembangan latihan sepatu roda, kehadiran Minggu, dan
               rapor bulanan anak Anda.
             </p>
           </div>
@@ -523,7 +523,7 @@ export default function ParentPortalPage() {
                     <div>
                       <p className="text-xs text-slate-500">Jadwal Rutin</p>
                       <p className="text-sm font-extrabold text-slate-900 mt-0.5">
-                        Sabtu 16.00
+                        Minggu 15.30
                       </p>
                     </div>
                     <div>
@@ -689,7 +689,7 @@ export default function ParentPortalPage() {
                         >
                           <div>
                             <p className="text-sm font-black text-slate-900">
-                              Sabtu, {att.date}
+                              Minggu, {att.date}
                             </p>
                             {att.notes && (
                               <p className="text-xs text-slate-500 mt-0.5">
