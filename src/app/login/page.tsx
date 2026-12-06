@@ -125,7 +125,7 @@ export default function LoginPage() {
         <div className="bg-slate-950 px-6 py-6 text-white">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-extrabold uppercase tracking-widest text-lime-400">
-              TREX SKATE SCHOOL
+              VIP INLINE PLAYERS
             </span>
             <Link
               href="/"
