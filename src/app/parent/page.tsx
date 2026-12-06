@@ -361,7 +361,7 @@ export default function ParentPortalPage() {
                   required
                   value={claimInput}
                   onChange={(e) => setClaimInput(e.target.value.toUpperCase())}
-                  placeholder="CONTOH: TRX8K2"
+                  placeholder="CONTOH: VIP8K2"
                   className="flex-1 px-4 py-3 rounded-xl border border-slate-300 font-mono text-base font-black tracking-widest uppercase text-slate-900 focus:outline-none focus:ring-2 focus:ring-lime-500"
                 />
                 <button
