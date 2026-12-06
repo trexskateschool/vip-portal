@@ -134,7 +134,7 @@ export default function PublicRegistrationPage() {
         gender,
         level,
         coachId: "",
-        coachName: "Tim Coach TREX",
+        coachName: "Tim Coach VIP Inline",
         parentName: cleanParentName,
         parentWhatsapp: cleanWhatsapp,
         parentUids: [parentUid],
@@ -186,10 +186,10 @@ export default function PublicRegistrationPage() {
             Pendaftaran Anggota Baru
           </span>
           <h1 className="text-2xl sm:text-3xl font-black mt-1">
-            Formulir Murid TREX Skate School
+            Formulir Murid VIP Inline Players
           </h1>
           <p className="text-sm text-slate-300 mt-1.5">
-            Latihan rutin setiap <strong>Sabtu pukul 16.00 – 18.00 WIB</strong>.
+            Latihan rutin setiap <strong>Sabtu pukul 15.30 – 17.00 WIB</strong>.
             Data anak otomatis terhubung ke Portal Orang Tua setelah mendaftar.
           </p>
         </div>
