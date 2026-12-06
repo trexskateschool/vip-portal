@@ -32,7 +32,7 @@ export default function AdminSchedulesPage() {
   // Form state
   const [title, setTitle] = useState("Latihan Rutin Minggu");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
-  const [time, setTime] = useState("16:00 - 18:00 WIB");
+  const [time, setTime] = useState("15:30 - 17:00 WIB");
   const [location, setLocation] = useState("Lapangan Utama");
   const [notes, setNotes] = useState("Fokus pemanasan dan evaluasi 8 materi skill dasar.");
   const [saving, setSaving] = useState(false);
