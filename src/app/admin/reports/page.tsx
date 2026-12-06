@@ -392,7 +392,7 @@ export default function AdminReportsPage() {
                 <div className="rounded-3xl bg-white border-2 border-slate-900 shadow-lg overflow-hidden">
                   <div className="bg-slate-900 text-white px-6 py-5 border-b-4 border-lime-400 flex justify-between items-start gap-4">
                     <div>
-                      <h2 className="text-lg font-black">TREX SKATE SCHOOL</h2>
+                      <h2 className="text-lg font-black">VIP INLINE PLAYERS</h2>
                       <p className="text-[11px] font-extrabold text-lime-400">LAPORAN EVALUASI PERKEMBANGAN MURID</p>
                       <span className="inline-block mt-1 px-2.5 py-0.5 rounded bg-slate-800 text-[10px] font-extrabold text-lime-300">
                         PERIODE: {MONTHS[preview.month - 1].toUpperCase()} {preview.year}
