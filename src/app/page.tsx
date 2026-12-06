@@ -12,7 +12,7 @@ export default function HomePage() {
               PORTAL DIGITAL RESMI
             </p>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white mt-0.5">
-              TREX SKATE SCHOOL
+              VIP INLINE PLAYERS
             </h1>
           </div>
         </div>
@@ -44,7 +44,7 @@ export default function HomePage() {
                 Pendaftaran Baru
               </h3>
               <p className="text-xs sm:text-sm text-slate-900/90 mt-2 leading-relaxed">
-                Daftarkan putra/putri Anda bergabung di kelas latihan sepatu roda TREX Skate School.
+                Daftarkan putra/putri Anda bergabung di kelas latihan sepatu roda VIP INLINE PLAYERS.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-950/15 flex items-center justify-between text-xs sm:text-sm font-black text-slate-950">
