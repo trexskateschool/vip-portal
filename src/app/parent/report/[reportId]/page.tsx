@@ -102,7 +102,7 @@ export default function MonthlyReportDetailPage() {
 
         {loading ? (
           <div className="max-w-3xl mx-auto p-10 bg-white rounded-2xl border border-slate-200 text-center text-sm text-slate-500">
-            Menyiapkan lembar rapor resmi TREX Skate School...
+            Menyiapkan lembar rapor resmi VIP INLINE PLAYERS...
           </div>
         ) : errorMsg || !report ? (
           <div className="max-w-3xl mx-auto p-8 bg-white rounded-2xl border border-red-200 text-sm text-red-800 font-semibold">
@@ -119,7 +119,7 @@ export default function MonthlyReportDetailPage() {
                 </div>
                 <div>
                   <h1 className="text-xl sm:text-2xl font-black tracking-wide">
-                    TREX SKATE SCHOOL
+                    VIP INLINE PLAYERS
                   </h1>
                   <p className="text-xs text-lime-400 font-bold uppercase tracking-wider">
                     Laporan Evaluasi Perkembangan Murid
@@ -278,7 +278,7 @@ export default function MonthlyReportDetailPage() {
               {/* Pengesahan Rapor */}
               <div className="pt-4 border-t border-slate-200 flex items-end justify-between text-xs text-slate-500">
                 <div>
-                  <p>Dokumen Evaluasi Digital • Portal TREX Skate School</p>
+                  <p>Dokumen Evaluasi Digital • Portal VIP INLINE PLAYERS</p>
                   <p>Jadwal Latihan Rutin: Sabtu, 16.00 – 18.00 WIB</p>
                 </div>
                 <div className="text-right">
