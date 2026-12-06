@@ -18,7 +18,7 @@ export default function PublicSchedulePage() {
             Informasi Latihan
           </span>
           <h1 className="text-2xl sm:text-3xl font-black mt-2">
-            Jadwal Latihan Rutin TREX Skate School
+            Jadwal Latihan Rutin VIP Inline Players
           </h1>
           <p className="text-sm text-slate-300 mt-1">
             Agenda latihan mingguan, ketentuan perlengkapan, dan alur sesi lapangan.
@@ -32,7 +32,7 @@ export default function PublicSchedulePage() {
             JADWAL RUTIN MINGGUAN
           </span>
           <h2 className="text-xl font-black text-slate-900">
-            Setiap Hari Sabtu • Pukul 16.00 – 18.00 WIB
+            Setiap Hari Minggu • Pukul 15.30 – 17.00 WIB
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             Sesi latihan mencakup pemanasan dinamis, latihan keseimbangan dan teknik dasar, drill slalom/speed sesuai level murid, serta evaluasi skill oleh Tim Coach.
