@@ -78,7 +78,7 @@ export default function AdminAnnouncementsPage() {
         category,
         eventDate,
         content: content.trim(),
-        authorName: userProfile?.name || "Admin TREX",
+        authorName: userProfile?.name || "Admin VIP Inline",
         createdAt: serverTimestamp(),
       });
 
