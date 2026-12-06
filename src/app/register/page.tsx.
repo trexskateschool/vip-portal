@@ -28,7 +28,7 @@ export default function RegisterPage() {
             <BrandLogo size="md" />
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-wider text-lime-400">
-                TREX SKATE SCHOOL
+                VIP INLINE PLAYERS
               </p>
               <h1 className="text-lg font-black text-white">
                 Formulir Pendaftaran Murid Baru
@@ -52,7 +52,7 @@ export default function RegisterPage() {
               Pendaftaran Terkirim!
             </h2>
             <p className="text-sm text-slate-400 mt-2">
-              Data calon murid <span className="text-white font-bold">{formData.childName}</span> sudah dicatat. Admin TREX Skate School akan menghubungi nomor WhatsApp Anda.
+              Data calon murid <span className="text-white font-bold">{formData.childName}</span> sudah dicatat. Admin VIP INLINE PLAYERS akan menghubungi nomor WhatsApp Anda.
             </p>
             <Link
               href="/"
