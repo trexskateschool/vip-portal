@@ -15,7 +15,7 @@ export default function CurriculumPage() {
             Kurikulum Resmi
           </span>
           <h1 className="text-2xl sm:text-3xl font-black mt-2">
-            8 Standar Materi Skill TREX Skate School
+            8 Standar Materi Skill VIP Inline Players
           </h1>
           <p className="text-sm text-slate-300 mt-1">
             Kurikulum terstruktur yang diajarkan secara progresif kepada setiap siswa untuk membangun fondasi teknik sepatu roda yang kokoh.
