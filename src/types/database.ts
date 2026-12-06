@@ -47,7 +47,7 @@ export interface CoachProfile {
 
 export interface StudentProfile {
   id: string;
-  studentCode: string; // Contoh: TRX-2026-001
+  studentCode: string; // Contoh: VIP-2026-001
   claimCode: string; // Kode 6 karakter untuk ditautkan orang tua
   fullName: string;
   photoUrl?: string;
