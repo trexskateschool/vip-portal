@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "TREX Skate School Portal",
-    short_name: "TREX Portal",
+    name: "VIP Inline Players Portal",
+    short_name: "VIP Inline Portal",
     description: "Sistem Informasi Akademi & Evaluasi Sepatu Roda TREX Skate School",
     start_url: "/",
     display: "standalone",
