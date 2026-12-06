@@ -14,7 +14,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <BrandLogo size="sm" />
           <span className="font-black text-sm sm:text-base tracking-tight hidden sm:inline">
-            TREX SKATE SCHOOL
+            VIP Inline Players
           </span>
         </Link>
 
