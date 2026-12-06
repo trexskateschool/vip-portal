@@ -231,7 +231,7 @@ export default function CoachAttendancePage() {
               ← Kembali ke Panel Coach
             </Link>
             <h1 className="text-2xl sm:text-3xl font-black mt-3">
-              Absensi Latihan Sabtu
+              Absensi Latihan Minggu
             </h1>
             <p className="text-sm text-slate-300 mt-1">
               Ketuk status kehadiran masing-masing murid lalu simpan rekap sesi.
@@ -250,8 +250,8 @@ export default function CoachAttendancePage() {
                 Belum ada jadwal latihan tersedia
               </p>
               <p className="text-sm text-slate-600">
-                Minta Admin membuat jadwal latihan Sabtu terlebih dahulu di menu{" "}
-                <strong>Admin → Jadwal Sabtu &amp; Kurikulum</strong>.
+                Minta Admin membuat jadwal latihan Minggu terlebih dahulu di menu{" "}
+                <strong>Admin → Jadwal Minggu &amp; Kurikulum</strong>.
               </p>
             </div>
           ) : (
