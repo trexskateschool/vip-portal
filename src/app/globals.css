@@ -11,3 +11,12 @@ body {
   background-color: #f8fafc;
   color: #0f172a;
 }
+
+@theme {
+  --color-lime-200: #fff0a3;
+  --color-lime-300: #ffe45c;
+  --color-lime-400: #ffd60a;
+  --color-lime-500: #e6b800;
+  --color-lime-600: #b38f00;
+  --color-blue-600: #0b8aa8;
+}
