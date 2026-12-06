@@ -193,7 +193,7 @@ export default function AdminStudentsPage() {
   const handleCopyClaimInfo = (student: StudentProfile) => {
     const message = `Halo Bapak/Ibu ${
       student.parentName || "Wali Murid"
-    }, berikut Kode Klaim akun TREX Skate School untuk ananda *${
+    }, berikut Kode Klaim akun VIP Inline Players untuk ananda *${
       student.fullName
     }*:\n\nKode Klaim: *${student.claimCode}*\n\nSilakan daftar/masuk di portal web TREX Skate School lalu masukkan kode tersebut untuk melihat jadwal & rapor latihan anak.`;
 
