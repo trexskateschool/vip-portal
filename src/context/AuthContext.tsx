@@ -38,12 +38,12 @@ const AuthContext = createContext<AuthContextType>({
 // DAFTAR EMAIL WHITELIST ADMIN & COACH MANUAL
 // ==========================================
 const ADMIN_WHITELIST = [
-  "admin@trexskateschool.com",
+  "admin@vipinline.com",
   "krisnaoktaria@gmail.com",
 ];
 
 const COACH_WHITELIST = [
-  "coach@trexskateschool.com",
+  "coach@vipinline.com",
 ];
 
 export function AuthProvider({ children }: { children: ReactNode }) {
