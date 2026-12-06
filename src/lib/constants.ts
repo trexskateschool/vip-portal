@@ -27,7 +27,7 @@ export const DEFAULT_SKILLS: SkatingSkill[] = [
     order: 4,
     name: "Stopping",
     description:
-      "Penguasaan teknik pengereman terkendali (Heel Brake dan T-Stop).",
+      "Penguasaan teknik pengereman terkendali (Lemon Drops dan T-Stop).",
   },
   {
     id: "turning",
@@ -86,8 +86,8 @@ export const MASTERY_LABELS: Record<
 };
 
 export const REGULAR_TRAINING = {
-  day: "Sabtu",
-  startTime: "16:00",
+  day: "Minggu",
+  startTime: "15:30",
   endTime: "18:00",
   timezone: "WIB",
 };
