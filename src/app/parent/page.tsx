@@ -1,19 +1,14 @@
 "use client";
 
-import { useEffect, useState, FormEvent } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   collection,
-  doc,
-  getDoc,
   getDocs,
   query,
   where,
   orderBy,
   limit,
-  updateDoc,
-  arrayUnion,
-  serverTimestamp,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
@@ -132,13 +127,6 @@ export default function ParentPortalPage() {
   const [fetchError, setFetchError] = useState("");
   const [announcements, setAnnouncements] = useState<AnnouncementBanner[]>([]);
   const [schedules, setSchedules] = useState<TrainingSchedule[]>([]);
-
-  // State Kolom Klaim Anak
-  const [claimInput, setClaimInput] = useState("");
-  const [claiming, setClaiming] = useState(false);
-  const [claimError, setClaimError] = useState("");
-  const [claimSuccess, setClaimSuccess] = useState("");
-  const [showClaimBox, setShowClaimBox] = useState(false);
 
   // Detail data anak terpilih
   const [reports, setReports] = useState<MonthlyReport[]>([]);
@@ -289,70 +277,6 @@ export default function ParentPortalPage() {
     fetchChildRecords();
   }, [selectedChildId]);
 
-  const handleClaimStudent = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!firebaseUser) return;
-
-    const cleanCode = claimInput.trim().toUpperCase();
-    if (cleanCode.length < 4) {
-      setClaimError("Masukkan 6 karakter Kode Klaim yang valid.");
-      return;
-    }
-
-    setClaiming(true);
-    setClaimError("");
-    setClaimSuccess("");
-
-    try {
-      const codeRef = doc(db, "claimCodes", cleanCode);
-      const codeSnap = await getDoc(codeRef);
-
-      if (!codeSnap.exists()) {
-        setClaimError("Kode Klaim tidak ditemukan. Periksa kembali huruf dan angkanya.");
-        setClaiming(false);
-        return;
-      }
-
-      const codeData = codeSnap.data();
-
-      // Periksa apakah sudah diklaim oleh ORANG LAIN (bukan user ini)
-      if (codeData.isClaimed && codeData.claimedBy && codeData.claimedBy !== firebaseUser.uid) {
-        setClaimError("Kode Klaim ini sudah pernah digunakan oleh akun lain.");
-        setClaiming(false);
-        return;
-      }
-
-      const studentId = codeData.studentId as string;
-
-      // 1. Tautkan akun orang tua ke dokumen murid di koleksi 'students'
-      await updateDoc(doc(db, "students", studentId), {
-        parentUids: arrayUnion(firebaseUser.uid),
-        updatedAt: serverTimestamp(),
-      });
-
-      // 2. Tandai kode klaim sudah sukses terpakai oleh user ini
-      await updateDoc(codeRef, {
-        isClaimed: true,
-        claimedBy: firebaseUser.uid,
-      });
-
-      setClaimInput("");
-      setShowClaimBox(false);
-      setClaimSuccess(
-        `Berhasil! Profil ananda ${codeData.studentName} kini terhubung ke dashboard.`
-      );
-
-      // Muat ulang daftar anak
-      await fetchMyChildren();
-      setSelectedChildId(studentId);
-    } catch (error) {
-      console.error("Gagal menautkan kode klaim:", error);
-      setClaimError("Gagal memproses klaim anak. Periksa koneksi internet Anda.");
-    } finally {
-      setClaiming(false);
-    }
-  };
-
   const activeChild =
     children.find((c) => c.id === selectedChildId) || children[0];
 
@@ -409,64 +333,14 @@ export default function ParentPortalPage() {
       <div className="min-h-[88vh] bg-slate-950 text-white pb-28">
         <div className="max-w-xl mx-auto px-5 pt-7 space-y-4">
           {/* Sapaan */}
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold text-slate-400">
-                Portal Orang Tua
-              </p>
-              <h1 className="text-3xl font-black tracking-tight mt-0.5">
-                Halo, {userProfile?.name || "Wali Murid"}
-              </h1>
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setShowClaimBox(!showClaimBox);
-                setClaimError("");
-                setClaimSuccess("");
-              }}
-              className="shrink-0 mt-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-extrabold text-lime-400"
-            >
-              {showClaimBox ? "Tutup" : "+ Kode Klaim"}
-            </button>
+          <div>
+            <p className="text-sm font-semibold text-slate-400">
+              Portal Orang Tua
+            </p>
+            <h1 className="text-3xl font-black tracking-tight mt-0.5">
+              Halo, {userProfile?.name || "Wali Murid"}
+            </h1>
           </div>
-
-          {/* Kolom Klaim Anak */}
-          {showClaimBox && (
-            <div className={`${CARD} border-lime-400 space-y-3`}>
-              <div>
-                <h2 className="text-lg font-black">Masukkan Kode Klaim</h2>
-                <p className="text-sm text-slate-400 mt-0.5">
-                  Ketik kode dari Admin klub untuk menghubungkan profil anak Anda.
-                </p>
-              </div>
-
-              {claimError && (
-                <div className="p-3 rounded-xl bg-red-950 border border-red-800 text-sm text-red-200 font-medium">
-                  {claimError}
-                </div>
-              )}
-
-              <form onSubmit={handleClaimStudent} className="flex flex-col gap-3">
-                <input
-                  type="text"
-                  maxLength={8}
-                  required
-                  value={claimInput}
-                  onChange={(e) => setClaimInput(e.target.value.toUpperCase())}
-                  placeholder="CONTOH: VIP8K2"
-                  className="px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-base font-black tracking-widest uppercase text-white focus:outline-none focus:ring-2 focus:ring-lime-400"
-                />
-                <button
-                  type="submit"
-                  disabled={claiming}
-                  className="py-3.5 rounded-xl bg-lime-400 text-slate-950 font-extrabold text-sm disabled:opacity-60"
-                >
-                  {claiming ? "Memverifikasi..." : "Klaim & Masuk Dashboard"}
-                </button>
-              </form>
-            </div>
-          )}
 
           {fetchError && (
             <div className="p-4 rounded-2xl bg-red-950 border border-red-800 text-red-200 text-sm font-medium flex items-center justify-between gap-3">
@@ -481,12 +355,6 @@ export default function ParentPortalPage() {
             </div>
           )}
 
-          {claimSuccess && (
-            <div className="p-4 rounded-2xl bg-lime-400 text-slate-950 text-sm font-bold">
-              ✓ {claimSuccess}
-            </div>
-          )}
-
           {loadingChildren ? (
             <div className={`${CARD} text-center text-sm text-slate-400`}>
               Memuat profil anak yang terhubung...
@@ -495,16 +363,15 @@ export default function ParentPortalPage() {
             <div className={`${CARD} space-y-3`}>
               <h2 className="text-xl font-black">Belum Ada Data Anak</h2>
               <p className="text-sm text-slate-400 leading-relaxed">
-                Masukkan kode klaim yang dikirim Admin klub untuk menghubungkan profil anak ke akun ini.
+                Daftarkan anak Anda lewat formulir pendaftaran. Kalau anak sudah terdaftar tetapi belum muncul di sini, hubungi Admin klub.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setShowClaimBox(true)}
+                <Link
+                  href="/daftar"
                   className="px-5 py-3 rounded-xl bg-lime-400 text-slate-950 font-extrabold text-sm"
                 >
-                  + Masukkan Kode Klaim
-                </button>
+                  Daftarkan Anak
+                </Link>
                 <button
                   type="button"
                   onClick={fetchMyChildren}
