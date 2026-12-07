@@ -13,14 +13,9 @@ import { auth, db } from "@/lib/firebase";
 import { useAuth } from "@/context/AuthContext";
 import { SkillLevelCategory, StudentProfile } from "@/types/database";
 
-function generateClaimCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let result = "";
-  for (let i = 0; i < 6; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return result;
-}
+const LABEL = "block text-xs font-bold text-slate-700 mb-1";
+const INPUT = "w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500";
+const SELECT = "w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm bg-white";
 
 function generateStudentCode(): string {
   const year = new Date().getFullYear();
@@ -121,20 +116,18 @@ export default function PublicRegistrationPage() {
       }
 
       // 2. Simpan data murid dan langsung tautkan ke parentUid
-      const studentCode = generateStudentCode();
-      const claimCode = generateClaimCode();
       const todayStr = new Date().toISOString().split("T")[0];
       const studentRef = doc(collection(db, "students"));
 
       const newStudent: Omit<StudentProfile, "id"> = {
-        studentCode,
-        claimCode,
+        studentCode: generateStudentCode(),
+        claimCode: "",
         fullName: cleanChildName,
         birthDate: birthDate || "2018-01-01",
         gender,
         level,
         coachId: "",
-        coachName: "Tim Coach VIP Inline",
+        coachName: "Tim Coach VIP",
         parentName: cleanParentName,
         parentWhatsapp: cleanWhatsapp,
         parentUids: [parentUid],
@@ -148,16 +141,6 @@ export default function PublicRegistrationPage() {
         registrationNotes: notes.trim(),
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
-      });
-
-      // Simpan kode klaim sebagai arsip (sudah berstatus tertaut)
-      await setDoc(doc(db, "claimCodes", claimCode), {
-        code: claimCode,
-        studentId: studentRef.id,
-        studentName: cleanChildName,
-        isClaimed: true,
-        claimedBy: parentUid,
-        createdAt: serverTimestamp(),
       });
 
       // 3. Langsung arahkan ke Portal Orang Tua (data anak sudah otomatis tampil)
@@ -186,10 +169,10 @@ export default function PublicRegistrationPage() {
             Pendaftaran Anggota Baru
           </span>
           <h1 className="text-2xl sm:text-3xl font-black mt-1">
-            Formulir Murid VIP Inline Players
+            Formulir Murid Velocity Inline Players
           </h1>
           <p className="text-sm text-slate-300 mt-1.5">
-            Latihan rutin setiap <strong>Sabtu pukul 15.30 – 17.00 WIB</strong>.
+            Latihan rutin setiap <strong>Minggu pukul 15.30 – 17.00 WIB</strong>.
             Data anak otomatis terhubung ke Portal Orang Tua setelah mendaftar.
           </p>
         </div>
@@ -218,40 +201,34 @@ export default function PublicRegistrationPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Nama Lengkap Anak *
-              </label>
+              <label className={LABEL}>Nama Lengkap Anak *</label>
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Contoh: Arka Pratama"
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                className={INPUT}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Tanggal Lahir *
-              </label>
+              <label className={LABEL}>Tanggal Lahir *</label>
               <input
                 type="date"
                 required
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value)}
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                className={INPUT}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Jenis Kelamin
-              </label>
+              <label className={LABEL}>Jenis Kelamin</label>
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value as "L" | "P")}
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm bg-white"
+                className={SELECT}
               >
                 <option value="L">Laki-laki</option>
                 <option value="P">Perempuan</option>
@@ -259,15 +236,11 @@ export default function PublicRegistrationPage() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Pengalaman Sepatu Roda Saat Ini
-              </label>
+              <label className={LABEL}>Pengalaman Sepatu Roda Saat Ini</label>
               <select
                 value={level}
-                onChange={(e) =>
-                  setLevel(e.target.value as SkillLevelCategory)
-                }
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm bg-white"
+                onChange={(e) => setLevel(e.target.value as SkillLevelCategory)}
+                className={SELECT}
               >
                 <option value="Beginner">
                   Beginner — Baru mulai / belum pernah belajar
@@ -296,53 +269,45 @@ export default function PublicRegistrationPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Nama Orang Tua / Wali *
-              </label>
+              <label className={LABEL}>Nama Orang Tua / Wali *</label>
               <input
                 type="text"
                 required
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
                 placeholder="Contoh: Ibu Rina / Bapak Budi"
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                className={INPUT}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Nomor WhatsApp Aktif *
-              </label>
+              <label className={LABEL}>Nomor WhatsApp Aktif *</label>
               <input
                 type="tel"
                 required
                 value={parentWhatsapp}
                 onChange={(e) => setParentWhatsapp(e.target.value)}
                 placeholder="Contoh: 081234567890"
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                className={INPUT}
               />
             </div>
 
             {!firebaseUser && (
               <>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Email Orang Tua (Untuk Login) *
-                  </label>
+                  <label className={LABEL}>Email Orang Tua (Untuk Login) *</label>
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="nama@email.com"
-                    className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                    className={INPUT}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Buat Password Portal *
-                  </label>
+                  <label className={LABEL}>Buat Password Portal *</label>
                   <input
                     type="password"
                     required
@@ -350,22 +315,20 @@ export default function PublicRegistrationPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimal 6 karakter"
-                    className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                    className={INPUT}
                   />
                 </div>
               </>
             )}
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Catatan Tambahan (Opsional)
-              </label>
+              <label className={LABEL}>Catatan Tambahan (Opsional)</label>
               <input
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Misal: Sudah punya sepatu roda sendiri / ukuran sepatu 32"
-                className="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-lime-500"
+                className={INPUT}
               />
             </div>
           </div>
