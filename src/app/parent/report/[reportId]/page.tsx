@@ -116,7 +116,6 @@ export default function MonthlyReportDetailPage() {
             <div className="bg-slate-900 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-lime-400">
               <div className="flex items-center gap-3.5">
                 <BrandLogo size="md" />
-                </div>
                 <div>
                   <h1 className="text-xl sm:text-2xl font-black tracking-wide">
                     VIP INLINE PLAYERS
