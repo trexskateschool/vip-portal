@@ -41,6 +41,31 @@ const MONTH_NAMES = [
   "Desember",
 ];
 
+const SELECT_CLASS = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white";
+const NUMBER_CLASS = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold";
+const TEXT_CLASS = "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm";
+const LEVEL_ON = "px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition-colors bg-slate-900 text-lime-400 border-slate-900";
+const LEVEL_OFF = "px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition-colors bg-white text-slate-600 border-slate-200";
+
+function todayString(): string {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+function statusBadgeClass(status: ReportStatus | "new"): string {
+  if (status === "published") return "text-xs font-extrabold px-3 py-1 rounded-full bg-lime-400 text-slate-950";
+  if (status === "draft") return "text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-900";
+  return "text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-600";
+}
+
+function statusBadgeLabel(status: ReportStatus | "new"): string {
+  if (status === "published") return "TERBIT (PUBLISHED)";
+  if (status === "draft") return "DRAFT TERSIMPAN";
+  return "BELUM DIBUAT";
+}
+
 export default function CoachReportsPage() {
   const { firebaseUser, userProfile } = useAuth();
   const now = new Date();
@@ -238,7 +263,7 @@ export default function CoachReportsPage() {
         studentCode: student.studentCode,
         level: student.level,
         coachId: firebaseUser.uid,
-        coachName: userProfile?.name || student.coachName || "Coach TREX",
+        coachName: userProfile?.name || student.coachName || "Coach VIP",
         month,
         year,
         presentCount: Number(presentCount) || 0,
@@ -254,24 +279,46 @@ export default function CoachReportsPage() {
 
       if (targetStatus === "published") {
         payload.publishedAt = serverTimestamp();
-        payload.publishedBy = userProfile?.name || "Admin TREX";
+        payload.publishedBy = userProfile?.name || "Admin VIP";
       }
 
       await setDoc(doc(db, "monthlyReports", reportId), payload, {
         merge: true,
       });
 
+      // Saat diterbitkan, perbarui juga catatan progres 8 skill
+      // supaya tab "Progres 8 Skill" di portal orang tua ikut berubah.
+      if (targetStatus === "published") {
+        const today = todayString();
+        await Promise.all(
+          skillSummary.map((s) =>
+            setDoc(
+              doc(db, "progressRecords", `${today}_${student.id}_${s.skillId}`),
+              {
+                studentId: student.id,
+                studentName: student.fullName,
+                skillId: s.skillId,
+                skillName: s.skillName,
+                masteryLevel: s.masteryLevel,
+                date: today,
+                notes: coachNotes.trim(),
+                nextRecommendation: nextRecommendation.trim(),
+                coachId: firebaseUser.uid,
+                updatedAt: serverTimestamp(),
+              },
+              { merge: true }
+            )
+          )
+        );
+      }
+
       setCurrentReportStatus(targetStatus);
       await loadMonthlyOverview(month, year);
 
       setFeedbackMsg(
         targetStatus === "published"
-          ? `✓ Rapor ${MONTH_NAMES[month - 1]} ${year} untuk ${
-              student.fullName
-            } resmi DITERBITKAN ke portal orang tua!`
-          : `✓ Draft rapor ${MONTH_NAMES[month - 1]} ${year} untuk ${
-              student.fullName
-            } berhasil disimpan.`
+          ? `✓ Rapor ${MONTH_NAMES[month - 1]} ${year} untuk ${student.fullName} resmi DITERBITKAN, progres 8 skill ikut diperbarui.`
+          : `✓ Draft rapor ${MONTH_NAMES[month - 1]} ${year} untuk ${student.fullName} berhasil disimpan.`
       );
     } catch (error) {
       console.error("Gagal menyimpan rapor:", error);
@@ -323,7 +370,7 @@ export default function CoachReportsPage() {
                   <select
                     value={selectedStudentId}
                     onChange={(e) => setSelectedStudentId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white"
+                    className={SELECT_CLASS}
                   >
                     {students.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -340,7 +387,7 @@ export default function CoachReportsPage() {
                   <select
                     value={month}
                     onChange={(e) => setMonth(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white"
+                    className={SELECT_CLASS}
                   >
                     {MONTH_NAMES.map((mName, index) => (
                       <option key={mName} value={index + 1}>
@@ -358,7 +405,7 @@ export default function CoachReportsPage() {
                     type="number"
                     value={year}
                     onChange={(e) => setYear(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold"
+                    className={NUMBER_CLASS}
                   />
                 </div>
               </div>
@@ -383,20 +430,8 @@ export default function CoachReportsPage() {
                     </p>
                   </div>
 
-                  <span
-                    className={`text-xs font-extrabold px-3 py-1 rounded-full ${
-                      currentReportStatus === "published"
-                        ? "bg-lime-400 text-slate-950"
-                        : currentReportStatus === "draft"
-                        ? "bg-amber-100 text-amber-900"
-                        : "bg-slate-100 text-slate-600"
-                    }`}
-                  >
-                    {currentReportStatus === "published"
-                      ? "TERBIT (PUBLISHED)"
-                      : currentReportStatus === "draft"
-                      ? "DRAFT TERSIMPAN"
-                      : "BELUM DIBUAT"}
+                  <span className={statusBadgeClass(currentReportStatus)}>
+                    {statusBadgeLabel(currentReportStatus)}
                   </span>
                 </div>
 
@@ -412,7 +447,7 @@ export default function CoachReportsPage() {
                       max={10}
                       value={presentCount}
                       onChange={(e) => setPresentCount(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold"
+                      className={NUMBER_CLASS}
                     />
                   </div>
                   <div>
@@ -425,7 +460,7 @@ export default function CoachReportsPage() {
                       max={10}
                       value={totalSessions}
                       onChange={(e) => setTotalSessions(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold"
+                      className={NUMBER_CLASS}
                     />
                   </div>
                 </div>
@@ -456,11 +491,7 @@ export default function CoachReportsPage() {
                                   [skill.id]: lvl,
                                 }))
                               }
-                              className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition-colors ${
-                                currentLvl === lvl
-                                  ? "bg-slate-900 text-lime-400 border-slate-900"
-                                  : "bg-white text-slate-600 border-slate-200"
-                              }`}
+                              className={currentLvl === lvl ? LEVEL_ON : LEVEL_OFF}
                             >
                               {lvl}. {MASTERY_LABELS[lvl].shortLabel}
                             </button>
@@ -482,7 +513,7 @@ export default function CoachReportsPage() {
                       value={coachNotes}
                       onChange={(e) => setCoachNotes(e.target.value)}
                       placeholder="Tuliskan perkembangan sikap, keberanian, dan teknik anak selama bulan ini..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      className={TEXT_CLASS}
                     />
                   </div>
 
@@ -495,7 +526,7 @@ export default function CoachReportsPage() {
                       value={nextRecommendation}
                       onChange={(e) => setNextRecommendation(e.target.value)}
                       placeholder="Contoh: Memantapkan T-Stop dan mulai pengenalan Cross Over"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
+                      className={TEXT_CLASS}
                     />
                   </div>
                 </div>
@@ -557,11 +588,7 @@ export default function CoachReportsPage() {
                         <button
                           type="button"
                           onClick={() => setSelectedStudentId(rep.studentId)}
-                          className={`text-xs font-extrabold px-3 py-1 rounded-full ${
-                            rep.status === "published"
-                              ? "bg-lime-100 text-slate-950"
-                              : "bg-amber-100 text-amber-900"
-                          }`}
+                          className={statusBadgeClass(rep.status)}
                         >
                           {rep.status === "published" ? "TERBIT" : "DRAFT"} •
                           Buka
