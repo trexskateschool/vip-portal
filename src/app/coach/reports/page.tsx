@@ -263,7 +263,7 @@ export default function CoachReportsPage() {
         studentCode: student.studentCode,
         level: student.level,
         coachId: firebaseUser.uid,
-        coachName: userProfile?.name || student.coachName || "Coach VIP",
+        coachName: userProfile?.name || student.coachName || "Coach",
         month,
         year,
         presentCount: Number(presentCount) || 0,
@@ -279,7 +279,7 @@ export default function CoachReportsPage() {
 
       if (targetStatus === "published") {
         payload.publishedAt = serverTimestamp();
-        payload.publishedBy = userProfile?.name || "Admin VIP";
+        payload.publishedBy = userProfile?.name || "Admin";
       }
 
       await setDoc(doc(db, "monthlyReports", reportId), payload, {
