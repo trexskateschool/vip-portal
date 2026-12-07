@@ -387,15 +387,12 @@ export default function CoachAttendancePage() {
                           </div>
                         </div>
 
-                        <input
-                          type="text"
-                          value={current.notes}
-                          onChange={(e) =>
-                            handleNotesChange(student.id, e.target.value)
-                          }
-                          placeholder="Catatan singkat (opsional, misal: datang telat / izin acara keluarga)..."
-                          className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lime-500"
-                        />
+                        <div>
+  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+    {current.status === "present" ? "Catatan latihan hari ini" : "Alasan"}
+  </label>
+  <textarea rows={2} value={current.notes} onChange={(e) => handleNotesChange(student.id, e.target.value)} placeholder={current.status === "present" ? "Apa yang dilatih hari ini dan perkembangan anak, misal: sudah berani meluncur tanpa pegangan, rem T-stop masih goyah." : "Alasan tidak hadir, misal: sakit / acara keluarga."} className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-lime-500" />
+</div>
                       </div>
                     );
                   })}
