@@ -42,6 +42,7 @@ export default function LoginPage() {
   const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -170,7 +171,12 @@ export default function LoginPage() {
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Kata Sandi
               </label>
-              <input type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Minimal 6 karakter" className={INPUT} />
+              <div className="relative">
+                <input type={showPassword ? "text" : "password"} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Minimal 6 karakter" className={INPUT + " pr-28"} />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs font-bold text-slate-600 hover:text-slate-900">
+                  {showPassword ? "Sembunyikan" : "Lihat"}
+                </button>
+              </div>
             </div>
 
             <button type="submit" disabled={submitting} className="w-full py-3.5 px-4 rounded-xl bg-lime-400 hover:bg-lime-300 text-slate-950 font-extrabold text-sm transition-colors shadow-sm disabled:opacity-60">
