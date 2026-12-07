@@ -1,5 +1,6 @@
 "use client";
 
+import BrandLogo from "@/components/BrandLogo";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -114,8 +115,7 @@ export default function MonthlyReportDetailPage() {
             {/* Kop Rapor Klub */}
             <div className="bg-slate-900 text-white px-6 py-6 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-lime-400">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-lime-400 text-slate-950 flex items-center justify-center font-black text-xl tracking-tighter shrink-0">
-                  TX
+                <BrandLogo size="md" />
                 </div>
                 <div>
                   <h1 className="text-xl sm:text-2xl font-black tracking-wide">
