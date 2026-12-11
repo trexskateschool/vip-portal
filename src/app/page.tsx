@@ -70,7 +70,7 @@ export default function HomePage() {
                 Masuk Portal Orang Tua
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-                Pantau perkembangan skill anak, catatan latihan coach, rekap absensi Sabtu, dan rapor bulanan.
+                Pantau perkembangan skill anak, catatan latihan coach, rekap absensi Minggu, dan rapor bulanan.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs sm:text-sm font-extrabold text-lime-400">
@@ -96,7 +96,7 @@ export default function HomePage() {
                 Admin
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-                Kelola data murid, kode klaim wali, jadwal latihan Sabtu, absensi lapangan, dan publikasi rapor.
+                Kelola data murid, kode klaim wali, jadwal latihan Minggu, absensi lapangan, dan publikasi rapor.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs sm:text-sm font-extrabold text-white">
