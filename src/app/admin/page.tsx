@@ -122,7 +122,7 @@ export default function AdminOrCoachDashboardPage() {
                   Pengisian Absensi Anak
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Catat kehadiran peserta didik untuk sesi latihan rutin hari Sabtu (Hadir, Izin, atau Tidak Hadir).
+                  Catat kehadiran peserta didik untuk sesi latihan rutin hari Minggu (Hadir, Izin, atau Tidak Hadir).
                 </p>
               </div>
 
@@ -205,7 +205,7 @@ export default function AdminOrCoachDashboardPage() {
               )}
             </div>
 
-            {/* Jadwal Latihan Sabtu */}
+            {/* Jadwal Latihan Minggu */}
             <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-black text-slate-900 text-base">
@@ -223,7 +223,7 @@ export default function AdminOrCoachDashboardPage() {
                 <p className="text-xs text-slate-500">Memuat jadwal...</p>
               ) : schedules.length === 0 ? (
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600">
-                  <p className="font-bold text-slate-900">Sabtu, 16.00 – 18.00 WIB</p>
+                  <p className="font-bold text-slate-900">Minggu, 15.30 – 17.00 WIB</p>
                   <p className="text-slate-500 mt-0.5">Sesi latihan rutin mingguan klub.</p>
                 </div>
               ) : (
