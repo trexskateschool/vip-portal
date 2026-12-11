@@ -13,7 +13,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "VIP Inline Players | Klub & Akademi Sepatu Roda Anak",
   description:
-    "Platform manajemen latihan, pemantauan perkembangan mingguan, dan rapor digital murid TREX Skate School.",
+    "Platform manajemen latihan, pemantauan perkembangan mingguan, dan rapor digital murid VIP Inline Players.",
 };
 
 export const viewport: Viewport = {
