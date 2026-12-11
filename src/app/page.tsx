@@ -96,7 +96,7 @@ export default function HomePage() {
                 Admin
               </h3>
               <p className="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-                Kelola data murid, kode klaim wali, jadwal latihan Minggu, absensi lapangan, dan publikasi rapor.
+                Kelola data murid, jadwal latihan Minggu, absensi lapangan, dan publikasi rapor.
               </p>
             </div>
             <div className="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs sm:text-sm font-extrabold text-white">
